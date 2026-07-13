@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nome": "Camiseta Performance",
+    "categoria": "vestuario",
+    "preco": 89.9,
+    "estoque": 42,
+    "descricao": "Camiseta esportiva de secagem rapida para treino diario."
+  },
+  {
+    "id": 2,
+    "nome": "Garrafa Termica 750ml",
+    "categoria": "acessorios",
+    "preco": 59.9,
+    "estoque": 70,
+    "descricao": "Mantem a bebida gelada por ate 12 horas."
+  },
+  {
+    "id": 3,
+    "nome": "Tenis Urban Run",
+    "categoria": "calcados",
+    "preco": 329.9,
+    "estoque": 25,
+    "descricao": "Tenis leve para corrida e uso urbano."
+  },
+  {
+    "id": 4,
+    "nome": "Mochila Active 20L",
+    "categoria": "acessorios",
+    "preco": 149.9,
+    "estoque": 16,
+    "descricao": "Mochila compacta para academia e deslocamentos curtos."
+  },
+  {
+    "id": 5,
+    "nome": "Jaqueta Corta Vento",
+    "categoria": "vestuario",
+    "preco": 219.9,
+    "estoque": 12,
+    "descricao": "Jaqueta leve resistente a vento e garoa."
+  },
+  {
+    "id": 6,
+    "nome": "Meia Compressao Pro",
+    "categoria": "vestuario",
+    "preco": 39.9,
+    "estoque": 85,
+    "descricao": "Par de meias de compressao para corrida de media distancia."
+  }
+]

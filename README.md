@@ -1,53 +1,156 @@
-# Construa aplicações fullstack com o modo agent do GitHub Copilot
+# Catalogo de Produtos Fullstack (Node.js + React)
 
-<!-- ![](../../actions/workflows/0-start-course.yml/badge.svg?branch=main) -->
-<img src="https://github.com/user-attachments/assets/1b3ea5df-f18d-4ed8-9ae6-f96dc1861818" alt="octofit-tracker" width="300"/>
+Aplicacao fullstack em JavaScript puro (sem TypeScript) com:
 
-_Construa uma aplicação com o modo agent do GitHub Copilot em menos de uma hora._
+- API REST de produtos mockados (somente leitura) em Node.js + Express.
+- Frontend em React + Vite para visualizacao e filtros de produtos.
 
-## Bem-vindo
+## Objetivo
 
-As pessoas adoram como o GitHub Copilot as ajuda a escrever código mais rápido e com menos erros.
-Mas e se o GitHub pudesse criar uma aplicação multi-camadas com apresentação e APIs baseadas em requisitos escritos em linguagem natural?
-Neste exercício, iremos usar o modo agent do GitHub Copilot para criar uma aplicação completa.
+Fornecer uma base simples para desenvolver e evoluir um sistema de catalogo de produtos com dados mockados, separando claramente backend e frontend.
 
-- **Para quem é**: Desenvolvedores intermediários familiarizados com GitHub Copilot, GitHub básico e desenvolvimento web básico
-- **O que você vai aprender**: Apresentaremos o modo agent do GitHub Copilot e como usá-lo para desenvolvimento de aplicações.
-- **O que você vai construir**: Você usará o modo agent do GitHub Copilot para criar uma aplicação de fitness como professor de educação física de uma escola.
-- **Pré-requisitos**: Exercício de Habilidades: <a href="https://github.com/skills/getting-started-with-github-copilot">Começando com GitHub Copilot</a>.
-- **Duração**: Este curso leva menos de uma hora para ser concluído.
+## Tecnologias
 
-Neste exercício, você irá:
+- Node.js
+- Express
+- CORS
+- React
+- Vite
 
-1. Inicializar um ambiente de desenvolvimento pré-configurado para criar uma aplicação multi-camadas.
-2. Fazer prompts no GitHub Copilot Chat e selecionar a aba edit e escolher o modo agent no menu suspenso edit/agent.
-3. Neste exercício utilizaremos principalmente o LLM padrão mais recente.
-4. Experimentar outros modelos LLM para ver diferentes saídas.
-5. Para cada etapa, abra uma nova sessão do Copilot Chat clicando no ícone de mais `+` no painel do Copilot Chat.
+## Escopo Atual
 
-### Como iniciar este exercício
+- API apenas de leitura.
+- Endpoint principal: `GET /api/produtos`.
+- Filtros opcionais por categoria e busca textual.
+- Dados carregados de arquivo JSON mockado.
 
-Simplesmente copie o exercício para sua conta, então dê ao seu Octocat favorito (Mona) **cerca de 20 segundos** para preparar a primeira lição, depois **atualize a página**.
+## Estrutura do Projeto
 
-[![](https://img.shields.io/badge/Copiar%20Exerc%C3%ADcio-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=dev-pods&template_name=agent-mode-fullstack&owner=%40me&name=agent-mode-fullstack&description=Exercicio:+Construa+aplicacoes+com+modo+agent+do+GitHub+Copilot&visibility=public)
+```text
+app/
+	backend/
+		src/
+			data/mockProdutos.json
+			routes/produtos.js
+			server.js
+	frontend/
+		src/
+			App.jsx
+			App.css
+			main.jsx
+		index.html
+		vite.config.js
+package.json
+```
 
-<details>
-<summary>Tendo problemas? 🤷</summary><br/>
+## Pre-requisitos
 
-Ao copiar o exercício, recomendamos as seguintes configurações:
+- Node.js 20+
+- npm 10+
 
-- Para proprietário, escolha sua conta pessoal ou uma organização para hospedar o repositório.
+## Instalacao
 
-- Recomendamos criar um repositório público, pois repositórios privados usarão minutos do Actions.
+Na raiz do projeto:
 
-Se o exercício não estiver pronto em 20 segundos, verifique a aba "Actions" do seu repositório (ou visite `https://github.com/<SEU-USUARIO>/<SEU-REPO>/actions`).
+```bash
+npm run setup
+```
 
-- Verifique se um job está sendo executado. Às vezes simplesmente demora um pouco mais.
+Esse comando instala dependencias de:
 
-- Se a página mostrar um job que falhou, por favor envie uma issue. Legal, você encontrou um bug! 🐛
+- `app/backend`
+- `app/frontend`
+- raiz (para orquestracao com `concurrently`)
 
-</details>
+## Execucao da Aplicacao
 
----
+### Rodar backend e frontend juntos
 
-&copy; 2025 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
+```bash
+npm run dev
+```
+
+Servicos:
+
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:3001`
+
+### Rodar apenas backend
+
+```bash
+npm run dev:backend
+```
+
+### Rodar apenas frontend
+
+```bash
+npm run dev:frontend
+```
+
+### Build do frontend
+
+```bash
+npm run build
+```
+
+## Documentacao da API
+
+### Health check
+
+- `GET /api/health`
+- Resposta: `200 OK`
+
+Exemplo:
+
+```json
+{
+	"status": "ok"
+}
+```
+
+### Listar produtos
+
+- `GET /api/produtos`
+- Query params opcionais:
+- `categoria`: filtra por categoria exata (case-insensitive)
+- `q`: busca em `nome` e `descricao` (case-insensitive)
+
+Exemplos:
+
+```bash
+curl "http://localhost:3001/api/produtos"
+curl "http://localhost:3001/api/produtos?categoria=vestuario"
+curl "http://localhost:3001/api/produtos?q=tenis"
+```
+
+Resposta de sucesso (`200 OK`):
+
+```json
+{
+	"total": 2,
+	"items": [
+		{
+			"id": 1,
+			"nome": "Camiseta Performance",
+			"categoria": "vestuario",
+			"preco": 89.9,
+			"estoque": 42,
+			"descricao": "Camiseta esportiva de secagem rapida para treino diario."
+		}
+	]
+}
+```
+
+## Variaveis de Ambiente
+
+Backend (`app/backend/.env.example`):
+
+```env
+PORT=3001
+```
+
+## Roadmap
+
+- Adicionar CRUD completo de produtos.
+- Adicionar testes de API e frontend.
+- Adicionar autenticacao e autorizacao.

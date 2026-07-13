@@ -1,0 +1,178 @@
+:root {
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  color: #172226;
+  background: radial-gradient(circle at 20% 20%, #e3fff8 0%, #f7fbf9 40%, #f2f6ff 100%);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1080px, 92vw);
+  margin: 2.5rem auto 3.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  background: linear-gradient(130deg, #0f766e, #0891b2);
+  color: #f8fffd;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 30px rgba(8, 145, 178, 0.25);
+}
+
+.hero-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  margin: 0 0 0.4rem;
+  opacity: 0.85;
+}
+
+.hero h1 {
+  margin: 0;
+}
+
+.hero p {
+  margin: 0.75rem 0 0;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(6px);
+  border: 1px solid #d5ece7;
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.filtros form {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+}
+
+.campo {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #b8d8ce;
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  background: #ffffff;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.62rem 0.9rem;
+  background: #0f766e;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secundario {
+  background: #d9f1eb;
+  color: #18443f;
+}
+
+.acoes-filtro {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.lista-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.lista-cabecalho h2 {
+  margin: 0;
+}
+
+.grid-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.card-produto {
+  border: 1px solid #d6ece5;
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: #fbfffd;
+}
+
+.card-produto h3 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.02rem;
+}
+
+.card-produto p {
+  margin: 0;
+}
+
+.categoria {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  color: #26736a;
+}
+
+.meta {
+  margin-top: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.meta small {
+  font-weight: 500;
+  color: #355c58;
+}
+
+.erro {
+  color: #a11d2a;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    margin-top: 1.2rem;
+  }
+
+  .hero {
+    padding: 1.1rem;
+  }
+
+  .acoes-filtro {
+    flex-direction: column;
+  }
+}
