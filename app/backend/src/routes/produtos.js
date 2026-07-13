@@ -43,4 +43,20 @@ router.get('/', async (req, res, next) => {
   }
 });
 
+router.get('/:id', async (req, res, next) => {
+  try {
+    const id = parseInt(req.params.id);
+    const produtos = await carregarProdutos();
+    const produto = produtos.find((p) => p.id === id);
+
+    if (!produto) {
+      return res.status(404).json({ message: 'Produto não encontrado.' });
+    }
+
+    res.status(200).json(produto);
+  } catch (error) {
+    next(error);
+  }
+});
+
 module.exports = router;
